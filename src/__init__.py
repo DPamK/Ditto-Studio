@@ -1,0 +1,1 @@
+"""Ditto Studio application package."""

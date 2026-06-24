@@ -1,5 +1,17 @@
 site_name: Ditto Studio Documentation
 
+nav:
+  - Home: index.md
+  - Source modules:
+      - Package: src/package/index.md
+      - Provider: src/provider/index.md
+      - Context: src/context/index.md
+      - Runtime: src/runtime/index.md
+      - Tools: src/tools/index.md
+      - Tracing: src/tracing/index.md
+      - Bridge: src/bridge/index.md
+      - Utilities: src/utils/index.md
+
 theme:
   name: material
 

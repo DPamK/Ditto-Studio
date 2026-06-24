@@ -1,1 +1,47 @@
-site/*
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and package tooling
+.venv/
+venv/
+env/
+.uv/
+
+# Test, coverage, type-checking, and linting artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.pyre/
+.ruff_cache/
+.hypothesis/
+
+# Build and documentation output
+build/
+dist/
+*.egg-info/
+site/
+
+# Local configuration and secrets; keep the committed template.
+.env
+.env.*
+!.env.example
+
+# Local runtime state, databases, traces, and logs
+data/
+runtime-data/
+traces/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
