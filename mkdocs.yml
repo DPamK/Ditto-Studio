@@ -1,4 +1,5 @@
-site_name: Ditto Studio Documentation
+site_name: Ditto Studio
+site_description: Local-first Agent runtime platform documentation
 
 nav:
   - Home: index.md
@@ -14,14 +15,54 @@ nav:
 
 theme:
   name: material
+  language: zh
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: ditto-light
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切换至深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: ditto-dark
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换至浅色模式
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - stylesheets/extra.css
 
 plugins:
   - search
   - mkdocstrings
 
 markdown_extensions:
+  - attr_list
   - admonition
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true
-  - pymdownx.highlight
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true

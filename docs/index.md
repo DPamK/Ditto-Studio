@@ -1,97 +1,94 @@
 # Ditto Studio
 
-Ditto Studio 是一个本地部署的 Agent 运行平台，负责导入、运行、调试和管理 Agent Package。它将 Agent Package 中的配置、知识、规则、工作流，与真正执行能力所在的 Runtime Flow 分离，让 Agent 更容易复用、审计和迁移。
+<div class="grid cards" markdown>
 
-## 项目目标
+-   :material-shield-lock-outline: **本地优先**
 
-Ditto Studio 的目标是提供一个本地优先的 Agent 运行环境：
+    用户数据尽量留在本地，在可控边界内运行、调试和管理 Agent。
 
-- 用户数据尽量留在本地，降低隐私和合规风险。
-- Agent Package 默认不携带任意可执行代码。
-- Package 只声明需要什么能力，运行能力由平台统一提供。
-- 模型 Provider、工具、Bridge、Tracing 等能力可替换、可配置。
-- 同一个 Agent Package 可以在不同模型和不同基础设施配置下运行。
+-   :material-package-variant-closed-check: **声明式 Package**
 
-## 核心模块
+    Package 只承载配置、知识、规则与工作流，不默认执行任意代码。
 
-### Package 管理
+-   :material-swap-horizontal: **模型可替换**
 
-负责导入 Agent Package、读取配置文件、校验 package 结构，并解析 Agent 所声明的知识、规则、工作流、工具和基础设施需求。
+    在不改动 Agent Package 的前提下，选择适合任务的模型 Provider。
 
-### Provider 管理
+</div>
 
-提供 LLM Provider 适配层，统一封装 OpenAI、Anthropic 等模型服务的调用方式。Agent 不直接绑定模型，用户可以在运行时选择合适 Provider。
+Ditto Studio 是一个本地部署的 Agent 运行平台。它将 Agent 的**声明**与平台的**运行能力**分离：Package 描述需要什么，Runtime Flow 决定如何安全、可追踪地执行。
 
-### Context 管理
+> 适合希望以可审计、可迁移方式构建 Agent 的团队与个人开发者。
 
-管理 Agent 的上下文信息，包括知识库、规则、工作流状态、运行参数和会话数据，并向 Runtime Flow 提供统一的上下文访问接口。
+## 从这里开始
 
-### Runtime Flow 管理
+<div class="grid cards" markdown>
 
-提供 Agent 运行时的执行编排能力，负责把 Package 声明、用户输入、上下文、工具调用和模型响应组织成可追踪的运行流程。
+-   :material-rocket-launch-outline: **启动本地服务**
 
-### Tools 管理
+    ```bash
+    uv run uvicorn src.main:app --reload
+    ```
 
-提供工具注册、配置、权限控制和调用入口。Package 可以声明需要的工具能力，但具体实现和启用方式由 Ditto Studio 管理。
+-   :material-file-document-outline: **启动文档站点**
 
-### Tracing
+    ```bash
+    uv run mkdocs serve
+    ```
 
-记录 Agent 运行过程中的关键事件、模型调用、工具调用、错误信息和耗时指标，用于调试、审计和优化。
+-   :material-test-tube: **运行测试**
 
-### Bridge
+    ```bash
+    uv run pytest
+    ```
 
-提供 Agent 与外部系统交互的桥接能力，支持 WebSocket、HTTP 等接入方式，便于把 Agent 嵌入本地应用或外部服务。
+</div>
 
-## 推荐目录结构
+!!! tip "首次设置"
+    先执行 `uv sync --all-extras --dev`，安装开发、测试和文档所需依赖。
 
-```text
-ditto-studio/
-  src/
-    package/
-    provider/
-    context/
-    runtime/
-    tools/
-    tracing/
-    bridge/
-    utils/
-    main.py
-  tests/
-  docs/
-  examples/
-  .env.example
-  README.md
-  pyproject.toml
-```
+## 平台构成
 
-## 本地开发
+<div class="grid cards" markdown>
 
-安装依赖：
+-   **[Package](src/package/index.md)**
 
-```powershell
-uv sync --all-extras --dev
-```
+    导入、解析和校验 Agent Package；Package 仅描述配置与能力需求。
 
-启动 FastAPI 开发服务：
+-   **[Provider](src/provider/index.md)**
 
-```powershell
-uv run uvicorn src.main:app --reload
-```
+    以统一接口连接 OpenAI、Anthropic 等 LLM Provider。
 
-运行测试：
+-   **[Context](src/context/index.md)**
 
-```powershell
-uv run pytest
-```
+    管理知识、规则、会话与运行时上下文。
 
-启动文档站点：
+-   **[Runtime](src/runtime/index.md)**
 
-```powershell
-uv run mkdocs serve
-```
+    编排 Package、用户输入、模型响应与工具调用。
 
-## 文档维护约定
+-   **[Tools](src/tools/index.md)**
 
-- 每个功能模块完成后，应在 `docs/` 下补充对应说明。
-- 对外可用的类、函数和配置项应尽量补充 docstring，方便 MkDocstrings 生成 API 文档。
-- 功能变更需要同步更新快速使用方法、配置说明和测试说明。
+    统一管理工具注册、权限、配置与调用。
+
+-   **[Tracing](src/tracing/index.md)**
+
+    记录运行过程，支撑调试、审计与优化。
+
+-   **[Bridge](src/bridge/index.md)**
+
+    通过 HTTP、WebSocket 等方式连接外部系统。
+
+-   **[Utilities](src/utils/index.md)**
+
+    提供各模块共享的轻量工具函数。
+
+</div>
+
+## 设计原则
+
+1. **本地优先**：尽量降低数据外流以及隐私、合规风险。
+2. **Package 非可执行**：默认不在 Package 中携带任意可执行代码。
+3. **运行时分离**：Runtime Flow 是平台能力，不与 Package 耦合。
+4. **基础设施可配置**：需要特定能力时，由用户自行配置相应 Infra。
+5. **模型保持选择权**：Agent 不绑定单一模型，Package 可以给出推荐。
