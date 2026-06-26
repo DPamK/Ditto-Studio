@@ -61,6 +61,9 @@ package = false
 testpaths = ["tests"]
 asyncio_mode = "auto"
 pythonpath = ["."]
+markers = [
+    "integration: tests that call external services or require real credentials",
+]
 
 [tool.ruff]
 line-length = 100

@@ -5,7 +5,10 @@ nav:
   - Home: index.md
   - Source modules:
       - Package: src/package/index.md
-      - Provider: src/provider/index.md
+      - Provider:
+          - Overview: src/provider/index.md
+          - API: src/provider/api.md
+          - Model Group Boundary: src/provider/model-group-boundary.md
       - Context: src/context/index.md
       - Runtime: src/runtime/index.md
       - Tools: src/tools/index.md
