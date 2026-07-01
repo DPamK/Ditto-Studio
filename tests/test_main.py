@@ -2,7 +2,7 @@
 
 from fastapi.testclient import TestClient
 
-from src.main import app
+from ditto_studio.main import app
 
 
 def test_health_check_returns_ok() -> None:

@@ -10,10 +10,17 @@ Ditto Studio 是一个本地部署的 Agent 运行平台，用于导入、运行
 uv sync --all-extras --dev
 ```
 
+安装后使用 `ditto_studio` 作为统一的 Python 包入口：
+
+```python
+from ditto_studio.provider import ChatRequest, ProviderProfile
+from ditto_studio.main import app
+```
+
 启动本地服务：
 
 ```bash
-uv run uvicorn src.main:app --reload
+uv run uvicorn ditto_studio.main:app --reload
 ```
 
 确认服务可用：

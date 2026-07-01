@@ -4,7 +4,7 @@
 
 ## 公开对象
 
-`src.provider` 当前导出：
+`ditto_studio.provider` 当前导出：
 
 - `ProviderProfile`
 - `ModelProfile`
@@ -164,7 +164,7 @@ Provider 会把供应商异常转换为 `ProviderError`。
 `ProviderRegistry` 负责根据 `ProviderProfile.type` 创建 adapter。
 
 ```python
-from src.provider import ProviderProfile, create_default_registry
+from ditto_studio.provider import ProviderProfile, create_default_registry
 
 registry = create_default_registry()
 provider = registry.create(

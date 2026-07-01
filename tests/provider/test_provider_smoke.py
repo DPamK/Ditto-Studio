@@ -15,10 +15,10 @@ import os
 import pytest
 from dotenv import load_dotenv
 
-from src.provider import ChatMessage, ChatRequest, ProviderProfile
-from src.provider.anthropic import AnthropicProvider
-from src.provider.openai import OpenAIProvider
-from src.provider.openai_compatible import OpenAICompatibleProvider
+from ditto_studio.provider import ChatMessage, ChatRequest, ProviderProfile
+from ditto_studio.provider.anthropic import AnthropicProvider
+from ditto_studio.provider.openai import OpenAIProvider
+from ditto_studio.provider.openai_compatible import OpenAICompatibleProvider
 
 
 def _skip_unless_smoke_enabled() -> None:

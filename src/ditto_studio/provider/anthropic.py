@@ -7,9 +7,9 @@ from typing import Any
 
 from anthropic import AsyncAnthropic
 
-from src.provider.base import LLMProvider
-from src.provider.errors import ProviderError
-from src.provider.models import (
+from ditto_studio.provider.base import LLMProvider
+from ditto_studio.provider.errors import ProviderError
+from ditto_studio.provider.models import (
     ChatMessage,
     ChatRequest,
     ChatResponse,
@@ -17,7 +17,7 @@ from src.provider.models import (
     ProviderProfile,
     StreamEvent,
 )
-from src.provider.utils import (
+from ditto_studio.provider.utils import (
     get_value,
     make_tool_call,
     normalize_finish_reason,

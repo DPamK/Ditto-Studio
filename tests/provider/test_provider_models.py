@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.provider import ProviderError, ProviderProfile, create_default_registry
+from ditto_studio.provider import ProviderError, ProviderProfile, create_default_registry
 
 
 def test_default_registry_creates_openai_compatible_provider() -> None:

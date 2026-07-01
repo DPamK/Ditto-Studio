@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from src.provider.models import ProviderCapabilities, ProviderProfile
-from src.provider.openai_compatible import OpenAICompatibleProvider
+from ditto_studio.provider.models import ProviderCapabilities, ProviderProfile
+from ditto_studio.provider.openai_compatible import OpenAICompatibleProvider
 
 
 class OpenAIProvider(OpenAICompatibleProvider):
@@ -18,7 +18,7 @@ class OpenAIProvider(OpenAICompatibleProvider):
         """Validate OpenAI configuration."""
 
         if not self.profile.api_key:
-            from src.provider.errors import ProviderError
+            from ditto_studio.provider.errors import ProviderError
 
             raise ProviderError(
                 "OpenAI api_key is required.",

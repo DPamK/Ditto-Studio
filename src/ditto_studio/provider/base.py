@@ -11,7 +11,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import AsyncIterator
 
-from src.provider.models import ChatRequest, ChatResponse, ProviderCapabilities, StreamEvent
+from ditto_studio.provider.models import ChatRequest, ChatResponse, ProviderCapabilities, StreamEvent
 
 
 class LLMProvider(ABC):

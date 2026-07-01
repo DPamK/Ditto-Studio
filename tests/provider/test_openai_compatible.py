@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-from src.provider import ChatMessage, ChatRequest, ProviderProfile
-from src.provider.openai_compatible import OpenAICompatibleProvider
+from ditto_studio.provider import ChatMessage, ChatRequest, ProviderProfile
+from ditto_studio.provider.openai_compatible import OpenAICompatibleProvider
 
 
 class FakeChatCompletions:

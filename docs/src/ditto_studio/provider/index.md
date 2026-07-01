@@ -43,7 +43,7 @@ Provider 只负责“调用一个具体模型一次”。
 推荐通过 `ProviderRegistry` 根据显式配置创建 provider。
 
 ```python
-from src.provider import (
+from ditto_studio.provider import (
     ChatMessage,
     ChatRequest,
     ProviderProfile,
@@ -77,8 +77,8 @@ print(response.content)
 本地模型或第三方网关通常可以通过 `openai_compatible` 接入。
 
 ```python
-from src.provider import ChatMessage, ChatRequest, ProviderProfile
-from src.provider.openai_compatible import OpenAICompatibleProvider
+from ditto_studio.provider import ChatMessage, ChatRequest, ProviderProfile
+from ditto_studio.provider.openai_compatible import OpenAICompatibleProvider
 
 provider = OpenAICompatibleProvider(
     ProviderProfile(
@@ -117,7 +117,7 @@ Provider 会把不同供应商的流式协议转换成统一的 `StreamEvent`。
 Provider 会把供应商异常转换为统一的 `ProviderError`。
 
 ```python
-from src.provider import ProviderError
+from ditto_studio.provider import ProviderError
 
 try:
     response = await provider.chat(request)
@@ -174,7 +174,7 @@ DITTO_RUN_PROVIDER_SMOKE=1 uv run pytest tests/provider/test_provider_smoke.py
 运行 lint：
 
 ```bash
-uv run ruff check src/provider tests/provider
+uv run ruff check src/ditto_studio/provider tests/provider
 ```
 
 ## 更多信息

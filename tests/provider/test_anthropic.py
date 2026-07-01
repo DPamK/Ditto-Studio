@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-from src.provider import ChatMessage, ChatRequest, ProviderProfile
-from src.provider.anthropic import AnthropicProvider
+from ditto_studio.provider import ChatMessage, ChatRequest, ProviderProfile
+from ditto_studio.provider.anthropic import AnthropicProvider
 
 
 class FakeMessages:

@@ -35,7 +35,7 @@ Ditto Studio 是本地部署的 Agent 运行平台，负责导入、运行、调
 ## 项目结构
 对应的文件和代码按照如下格式进行存放
 - ditto-studio/
-  -src/
+  -src/ditto_studio/
     - package/   # Agent Package管理模块
     - provider/  # LLM Provider适配层
     - context/   # 上下文管理模块
@@ -44,6 +44,7 @@ Ditto Studio 是本地部署的 Agent 运行平台，负责导入、运行、调
     - tracing/   # 追踪模块
     - bridge/    # 用于Agent与外部系统交互的桥接模块
     - utils/     # 工具函数
+    - cli/       # cli工具
     - main.py    # 项目入口
   - tests/       # 测试代码
   - docs/        # 项目文档

@@ -4,17 +4,18 @@ site_description: Local-first Agent runtime platform documentation
 nav:
   - Home: index.md
   - Source modules:
-      - Package: src/package/index.md
+      - Package: src/ditto_studio/package/index.md
       - Provider:
-          - Overview: src/provider/index.md
-          - API: src/provider/api.md
-          - Model Group Boundary: src/provider/model-group-boundary.md
-      - Context: src/context/index.md
-      - Runtime: src/runtime/index.md
-      - Tools: src/tools/index.md
-      - Tracing: src/tracing/index.md
-      - Bridge: src/bridge/index.md
-      - Utilities: src/utils/index.md
+          - Overview: src/ditto_studio/provider/index.md
+          - API: src/ditto_studio/provider/api.md
+          - Model Group Boundary: src/ditto_studio/provider/model-group-boundary.md
+      - Context: src/ditto_studio/context/index.md
+      - Runtime: src/ditto_studio/runtime/index.md
+      - Tools: src/ditto_studio/tools/index.md
+      - Tracing: src/ditto_studio/tracing/index.md
+      - Bridge: src/ditto_studio/bridge/index.md
+      - Utilities: src/ditto_studio/utils/index.md
+      - CLI: src/ditto_studio/cli/index.md
 
 theme:
   name: material

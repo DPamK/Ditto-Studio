@@ -27,7 +27,7 @@ Ditto Studio 是一个本地部署的 Agent 运行平台。它将 Agent 的**声
 -   :material-rocket-launch-outline: **启动本地服务**
 
     ```bash
-    uv run uvicorn src.main:app --reload
+    uv run uvicorn ditto_studio.main:app --reload
     ```
 
 -   :material-file-document-outline: **启动文档站点**
@@ -51,35 +51,35 @@ Ditto Studio 是一个本地部署的 Agent 运行平台。它将 Agent 的**声
 
 <div class="grid cards" markdown>
 
--   **[Package](src/package/index.md)**
+-   **[Package](src/ditto_studio/package/index.md)**
 
     导入、解析和校验 Agent Package；Package 仅描述配置与能力需求。
 
--   **[Provider](src/provider/index.md)**
+-   **[Provider](src/ditto_studio/provider/index.md)**
 
     以统一接口连接 OpenAI、Anthropic 等 LLM Provider。
 
--   **[Context](src/context/index.md)**
+-   **[Context](src/ditto_studio/context/index.md)**
 
     管理知识、规则、会话与运行时上下文。
 
--   **[Runtime](src/runtime/index.md)**
+-   **[Runtime](src/ditto_studio/runtime/index.md)**
 
     编排 Package、用户输入、模型响应与工具调用。
 
--   **[Tools](src/tools/index.md)**
+-   **[Tools](src/ditto_studio/tools/index.md)**
 
     统一管理工具注册、权限、配置与调用。
 
--   **[Tracing](src/tracing/index.md)**
+-   **[Tracing](src/ditto_studio/tracing/index.md)**
 
     记录运行过程，支撑调试、审计与优化。
 
--   **[Bridge](src/bridge/index.md)**
+-   **[Bridge](src/ditto_studio/bridge/index.md)**
 
     通过 HTTP、WebSocket 等方式连接外部系统。
 
--   **[Utilities](src/utils/index.md)**
+-   **[Utilities](src/ditto_studio/utils/index.md)**
 
     提供各模块共享的轻量工具函数。
 

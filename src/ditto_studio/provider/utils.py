@@ -6,8 +6,8 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
-from src.provider.errors import ProviderError, classify_provider_error
-from src.provider.models import ChatMessage, MessagePart, ToolCall, Usage
+from ditto_studio.provider.errors import ProviderError, classify_provider_error
+from ditto_studio.provider.models import ChatMessage, MessagePart, ToolCall, Usage
 
 
 def object_to_dict(value: Any) -> dict[str, Any]:

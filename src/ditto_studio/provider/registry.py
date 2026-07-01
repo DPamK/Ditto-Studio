@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from src.provider.anthropic import AnthropicProvider
-from src.provider.base import LLMProvider
-from src.provider.models import ProviderProfile, ProviderType
-from src.provider.openai import OpenAIProvider
-from src.provider.openai_compatible import OpenAICompatibleProvider
+from ditto_studio.provider.anthropic import AnthropicProvider
+from ditto_studio.provider.base import LLMProvider
+from ditto_studio.provider.models import ProviderProfile, ProviderType
+from ditto_studio.provider.openai import OpenAIProvider
+from ditto_studio.provider.openai_compatible import OpenAICompatibleProvider
 
 ProviderFactory = Callable[[ProviderProfile], LLMProvider]
 
