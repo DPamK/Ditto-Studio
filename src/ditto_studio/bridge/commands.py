@@ -1,5 +1,7 @@
-from pydantic import BaseModel, Field, Discriminator
-from typing import Literal, Annotated
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, Discriminator
+
 
 class PingCommand(BaseModel):
     type: Literal["core.ping"] = "core.ping"

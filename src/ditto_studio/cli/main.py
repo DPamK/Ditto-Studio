@@ -1,8 +1,10 @@
-import sys
 import argparse
-from ditto_studio.cli.commands.version import cmd_version
+import sys
+
 from ditto_studio.cli.commands.ping import cmd_ping
-from ditto_studio.utils import get_config, configure_logging, get_logger
+from ditto_studio.cli.commands.version import cmd_version
+from ditto_studio.utils import configure_logging, get_config
+
 
 def main():
     parser = argparse.ArgumentParser(description="Ditto Studio CLI")

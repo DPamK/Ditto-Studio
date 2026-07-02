@@ -1,19 +1,25 @@
+import asyncio
+import json
 import sys
 import time
-import json
-import asyncio
+
 import ditto_studio
-from ditto_studio.bridge.envelop import JsonRpcError, JsonRpcSuccess
 from ditto_studio.bridge.commands import Pong
+from ditto_studio.bridge.envelop import JsonRpcError, JsonRpcSuccess
 from ditto_studio.utils.config import DittoConfig
+
 
 def cmd_ping(config: DittoConfig):
     """Ping the Ditto Studio core service."""
     try:
         asyncio.run(_ping_core_service(config))
     except (ConnectionRefusedError, OSError):
-        print(f"Error: Could not connect to Ditto Studio core service at {config.host}:{config.port}. Is it running?")
+        print(
+            "Error: Could not connect to Ditto Studio core service "
+            f"at {config.host}:{config.port}. Is it running?"
+        )
         sys.exit(1)
+
 
 async def _ping_core_service(config: DittoConfig):
     t0 = time.monotonic()
@@ -25,8 +31,8 @@ async def _ping_core_service(config: DittoConfig):
         "id": "cli_ping",
         "method": "core.ping",
         "params": {
-            "client": f"clil/{ditto_studio.__version__}",
-        }
+            "client": f"cli/{ditto_studio.__version__}",
+        },
     }
     writer.write((json.dumps(req) + "\n").encode())
     await writer.drain()
@@ -44,7 +50,7 @@ async def _ping_core_service(config: DittoConfig):
         sys.exit(1)
     response = JsonRpcSuccess.model_validate(raw)
     result = Pong.model_validate(response.result)
-    print(f"Ditto Studio core service is alive! ")
+    print("Ditto Studio core service is alive! ")
     print(f"Server version: {result.server_version}")
     print(f"Uptime: {result.uptime_ms} ms")
     print(f"Received at: {result.received_at}")

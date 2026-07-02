@@ -1,22 +1,23 @@
-import time
-import datetime
 import asyncio
+import datetime
 import signal
-import ditto_studio
-from ditto_studio.utils.config import get_config, DittoConfig
-from ditto_studio.utils.logging import configure_logging
-from ditto_studio.bridge.transport.server import SocketServer
-from ditto_studio.bridge.commands import PingCommand, Pong
+import time
 from typing import Any
+
+import ditto_studio
+from ditto_studio.bridge.commands import PingCommand, Pong
+from ditto_studio.bridge.transport.server import SocketServer
+from ditto_studio.utils.config import DittoConfig, get_config
+from ditto_studio.utils.logging import configure_logging
+
 
 class CoreApp:
     def __init__(self):
         self._start_time = time.monotonic()
         self.config: DittoConfig = get_config()
         self.logger = configure_logging(self.config)
-        self.logger.info("Ditto Studio core service initialized {} ms.".format(
-            int((time.monotonic() - self._start_time) * 1000)
-            ))
+        init_ms = int((time.monotonic() - self._start_time) * 1000)
+        self.logger.info("Ditto Studio core service initialized %s ms.", init_ms)
 
     async def _handle_ping(self, params: dict[str, Any]) -> Pong:
         """Handle the 'core.ping' command."""
@@ -25,9 +26,8 @@ class CoreApp:
         return Pong(
             server_version=ditto_studio.__version__,
             uptime_ms=int((time.monotonic() - self._start_time) * 1000),
-            received_at=datetime.datetime.now(datetime.UTC).isoformat()
+            received_at=datetime.datetime.now(datetime.UTC).isoformat(),
         )
-            
 
     async def start(self):
         self._start_time = time.monotonic()
@@ -35,7 +35,7 @@ class CoreApp:
         server.register("core.ping", self._handle_ping)
 
         addr = await server.start()
-        self.logger.info("Ditto Studio listening on {}".format(addr))
+        self.logger.info(f"Ditto Studio listening on {addr}")
 
         shutdown_event = asyncio.Event()
         loop = asyncio.get_running_loop()
@@ -45,6 +45,7 @@ class CoreApp:
         await shutdown_event.wait()
         self.logger.info("Ditto Studio shutting down...")
         await server.stop()
+
 
 def main():
     app = CoreApp()
