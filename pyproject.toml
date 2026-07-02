@@ -54,6 +54,10 @@ dev = [
     "ruff>=0.9.0",
 ]
 
+[project.scripts]
+ditto-core = "ditto_studio.core.app:main"
+ditto = "ditto_studio.cli.main:main"
+
 [build-system]
 requires = ["setuptools>=69.0"]
 build-backend = "setuptools.build_meta"
