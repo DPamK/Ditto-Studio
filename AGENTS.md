@@ -24,15 +24,10 @@ Ditto Studio 是本地部署的 Agent 运行平台，负责导入、运行、调
 8. Core：提供本地常驻服务进程，负责注册平台内部能力并通过 Bridge 对 CLI 或外部客户端暴露稳定命令
 9. CLI：提供本地开发和运维入口，通过 Bridge 与 Core 通信，不直接承载复杂业务逻辑
 
-## 当前通信设计
+## 通信设计
 
-1. Core 服务通过 `ditto-core` 启动，默认读取 `~/.ditto/config.toml` 和 `DITTO_*` 环境变量配置。
-2. CLI 通过 `ditto` 启动，当前提供 `--version` 和 `ping` 命令。
-3. CLI 与 Core 之间使用本地 TCP socket，默认地址为 `127.0.0.1:8666`。
-4. socket transport 使用一行一个 JSON 对象的 JSON-RPC 2.0 协议，便于调试、记录和后续扩展到 HTTP/WebSocket。
-5. Bridge 只做 envelope 校验、错误响应和命令分发；命令能力必须由 Core 显式注册 handler。
-6. 当前内置命令为 `core.ping`，用于检查 Core 存活状态并返回版本、运行时长和接收时间。
-7. 后续新增命令时，需要同时补充 Pydantic 命令模型、Core handler、CLI 或调用入口、tests 对应模块测试、docs 对应功能文档。
+1. 所有的Agent逻辑处理和模型请求都在Core Service中进行。
+2. CLI、TUI和其他交互方式都是Client，不持有核心状态。
 
 ## 交付规范
 1. 每次开发完成一个功能模块后，需要编写相应的单元测试存放到tests目录下存放在对应的模块文件夹中，功能要进行详细测试，保证功能模块能正常使用
